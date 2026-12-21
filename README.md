@@ -15,6 +15,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 - [Android（arm64） v1.0.1](https://github.com/tianwening/saymint-releases/releases/download/v1.0.1/SayMint-1.0.1-android.apk)
 - [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.2/SHA256SUMS.txt)
 
+### Homebrew 安装（macOS）
+
+```bash
+brew tap tianwening/saymint
+brew trust tianwening/saymint
+brew install --cask saymint
+```
+
+Homebrew 会按电脑芯片自动选择 Apple 芯片版或 Intel 版安装包。安装包为自签名且未经 Apple 公证，首次打开如提示「无法验证开发者」，请在「系统设置 → 隐私与安全性」中点「仍要打开」。
+
 ### 本次更新
 
 本次更新平台 macOS、Windows
