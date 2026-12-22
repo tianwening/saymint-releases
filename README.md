@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.6** · 2026-12-22
+**v1.0.7** · 2026-12-22
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-arm64.dmg)
-- [macOS（Intel） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64.dmg)
-- [Windows（安装程序） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64-setup.exe)
-- [Windows（MSI） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64.msi)
+- [macOS（Apple Silicon） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-arm64.dmg)
+- [macOS（Intel） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64.dmg)
+- [Windows（安装程序） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64-setup.exe)
+- [Windows（MSI） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64.msi)
 - [Android（arm64） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SHA256SUMS.txt)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -27,23 +27,27 @@ Homebrew 会按电脑芯片自动选择 Apple 芯片版或 Intel 版安装包。
 
 ### 本次更新
 
-本次更新平台 macOS、Windows、Android
+本次更新平台 macOS、Windows
 
-- 修复部分 OpenAI 兼容服务地址被重复拼接 `/v1` 的问题，兼容 Base URL、`/v1/models` 和完整 `/v1/chat/completions` 等粘贴形式。
-- 在硅基流动上使用支持关闭思考的千问模型时，连接测试与实际润色请求会自动传入 `enable_thinking: false`，避免默认思考模式拖慢短句请求。
-- 连接失败或服务端拒绝时，界面会显示实际请求地址、HTTP 状态码、响应摘录、请求耗时和底层错误原因；日志同样记录这些字段，API Key 始终脱敏。
+- macOS 正式版改用同一张自签名证书签名，更新后辅助功能与麦克风权限不再丢失
+- 从早期 ad-hoc 版本升级到这一版的用户需要重新授权一次（系统按应用身份记录权限，换身份即换记录）
+- 证书私钥只保存在本机受控目录与仓库 Secrets，不随安装包分发；出包前找不到签名身份就直接报错，不再静默退回 ad-hoc 签名
+- 修复自托管 Mac 发布前置检查意外退出，使正式出包能继续执行；`stage=check` 只验工具链，不再要求尚未导入的证书。
+- 自托管与托管工作流都显式指定临时签名钥匙串，出包时按同一把钥匙串校验签名身份，不依赖钥匙串搜索列表顺序。
+- 官网「安装包是否经过系统签名？」补上固定证书、更新保留权限与旧版升级需重新授权一次的说明。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-arm64.dmg)
-- [macOS（Intel） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64.dmg)
-- [Windows（安装程序） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64-setup.exe)
-- [Windows（MSI） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-x64.msi)
+- [macOS（Apple Silicon） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-arm64.dmg)
+- [macOS（Intel） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64.dmg)
+- [Windows（安装程序） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64-setup.exe)
+- [Windows（MSI） v1.0.7](https://github.com/tianwening/saymint-releases/releases/download/v1.0.7/SayMint-1.0.7-x64.msi)
 - [Android（arm64） v1.0.6](https://github.com/tianwening/saymint-releases/releases/download/v1.0.6/SayMint-1.0.6-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.6](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.6) · 2026-12-22
 - [v1.0.5](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.5) · 2026-12-22
 - [v1.0.4](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.4) · 2026-12-21
 - [v1.0.3](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.3) · 2026-12-21
