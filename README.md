@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.9** · 2026-12-22
+**v1.0.10** · 2026-12-22
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.9](https://github.com/tianwening/saymint-releases/releases/download/v1.0.9/SayMint-1.0.9-arm64.dmg)
-- [macOS（Intel） v1.0.9](https://github.com/tianwening/saymint-releases/releases/download/v1.0.9/SayMint-1.0.9-x64.dmg)
+- [macOS（Apple Silicon） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-arm64.dmg)
+- [macOS（Intel） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-x64.dmg)
 - [Windows（安装程序） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64-setup.exe)
 - [Windows（MSI） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64.msi)
 - [Android（arm64） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.9/SHA256SUMS.txt)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -29,14 +29,12 @@ Homebrew 会按电脑芯片自动选择 Apple 芯片版或 Intel 版安装包。
 
 本次更新平台 macOS
 
-- macOS 与 Android 的包固定在本机打，托管 runner 不再构建这两个平台；托管全平台 `Release` 工作流已下线，推送 `main` 不再触发任何构建，`[release]` 提交标记也不再有构建入口。
-- Windows 优先由 GitHub Actions 托管 runner 打包；托管额度不可用时改走 Windows 电脑的自托管 runner。
-- 新增 `docs/release-workflow.md` 作为发布流程唯一入口，写清打包分工、路径选择、节奏上限与日常发版步骤。
-- 加固 macOS 上 Electron 壳应用（如 Antigravity）的辅助功能焦点增强路径：为兜底路径补回元素进程归属校验，并新增单测防止增强路径再次失效。
+- macOS 端 AI 润色主密钥改存为应用数据目录下的受限文件 `llm.key`（权限 `0600`），彻底告别版本更新和重启后反复弹登录钥匙串密码框。
+- 已在旧版本保存过 AI 润色 API Key 的用户首次读取时自动从旧登录钥匙串一次性迁移到 `llm.key`，之后不再访问钥匙串。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.9](https://github.com/tianwening/saymint-releases/releases/download/v1.0.9/SayMint-1.0.9-arm64.dmg)
-- [macOS（Intel） v1.0.9](https://github.com/tianwening/saymint-releases/releases/download/v1.0.9/SayMint-1.0.9-x64.dmg)
+- [macOS（Apple Silicon） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-arm64.dmg)
+- [macOS（Intel） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-x64.dmg)
 - [Windows（安装程序） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64-setup.exe)
 - [Windows（MSI） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64.msi)
 - [Android（arm64） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-android.apk)
@@ -45,6 +43,7 @@ macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可
 
 ## 历史版本
 
+- [v1.0.9](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.9) · 2026-12-22
 - [v1.0.8](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.8) · 2026-12-22
 - [v1.0.7](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.7) · 2026-12-22
 - [v1.0.6](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.6) · 2026-12-22
