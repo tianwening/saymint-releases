@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.10** · 2026-12-22
+**v1.0.11** · 2026-12-24
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-arm64.dmg)
-- [macOS（Intel） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-x64.dmg)
-- [Windows（安装程序） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64-setup.exe)
-- [Windows（MSI） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64.msi)
-- [Android（arm64） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SHA256SUMS.txt)
+- [macOS（Apple Silicon） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-arm64.dmg)
+- [macOS（Intel） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64.dmg)
+- [Windows（安装程序） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64-setup.exe)
+- [Windows（MSI） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64.msi)
+- [Android（arm64） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-android.apk)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -27,22 +27,27 @@ Homebrew 会按电脑芯片自动选择 Apple 芯片版或 Intel 版安装包。
 
 ### 本次更新
 
-本次更新平台 macOS
+本次更新平台 macOS、Windows、Android
 
-- macOS 端 AI 润色主密钥改存为应用数据目录下的受限文件 `llm.key`（权限 `0600`），彻底告别版本更新和重启后反复弹登录钥匙串密码框。
-- 已在旧版本保存过 AI 润色 API Key 的用户首次读取时自动从旧登录钥匙串一次性迁移到 `llm.key`，之后不再访问钥匙串。
+- 修复 Windows 下把右 Alt（含右 Ctrl 等扩展修饰键）设为说话或点按快捷键时，短按或取消重放被错误注入成左 Alt，导致 Alt 状态卡住、误触菜单或与其他软件快捷键冲突的问题。
+- 修复 Windows 下微信等 Qt 自绘输入框无法识别为文本输入目标（说话结果只进剪贴板、不上屏），以及悬浮窗跟随定位飘到会话标题栏附近的问题。
+- 修复 Windows 下 Zed 等完全不提供无障碍接口的自绘编辑器识别不到输入框、说话结果只进剪贴板的问题。
+- 修复在完全拿不到插入符/输入框坐标的应用（如 Zed 等无无障碍接口的自绘应用）里，语音悬浮窗位置不稳定的问题：改为通用兜底，统一固定在所在屏幕底部居中。
+- 修复 macOS 上发布作业因 Python 解释器探测测试失败而无法出包的问题：发版流水线恢复可用。
+- 桩测试只把测试自己控制的目录放进 PATH，并补一个只含 `bash`/`sh` 的目录，
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-arm64.dmg)
-- [macOS（Intel） v1.0.10](https://github.com/tianwening/saymint-releases/releases/download/v1.0.10/SayMint-1.0.10-x64.dmg)
-- [Windows（安装程序） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64-setup.exe)
-- [Windows（MSI） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-x64.msi)
-- [Android（arm64） v1.0.8](https://github.com/tianwening/saymint-releases/releases/download/v1.0.8/SayMint-1.0.8-android.apk)
+- [macOS（Apple Silicon） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-arm64.dmg)
+- [macOS（Intel） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64.dmg)
+- [Windows（安装程序） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64-setup.exe)
+- [Windows（MSI） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-x64.msi)
+- [Android（arm64） v1.0.11](https://github.com/tianwening/saymint-releases/releases/download/v1.0.11/SayMint-1.0.11-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.10](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.10) · 2026-12-22
 - [v1.0.9](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.9) · 2026-12-22
 - [v1.0.8](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.8) · 2026-12-22
 - [v1.0.7](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.7) · 2026-12-22
