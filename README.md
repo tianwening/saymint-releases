@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.14** · 2026-12-29
+**v1.0.15** · 2026-12-31
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-arm64.dmg)
-- [macOS（Intel） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64.dmg)
-- [Windows（安装程序） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64-setup.exe)
-- [Windows（MSI） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64.msi)
-- [Android（arm64） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SHA256SUMS.txt)
+- [macOS（Apple Silicon） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-arm64.dmg)
+- [macOS（Intel） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64.dmg)
+- [Windows（安装程序） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64-setup.exe)
+- [Windows（MSI） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64.msi)
+- [Android（arm64） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-android.apk)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -38,35 +38,46 @@ Scoop 会把 SayMint 装进自己的目录并创建 `saymint` 命令，升级用
 
 本次更新平台 macOS、Windows、Android
 
-- X-ASR 离线模型新增版本更新通道：发布新模型后，已安装旧模型的用户在「识别渠道」页会看到更新提示（新版本号、更新说明与更新包体积），只有点击「更新模型」确认后才开始下载；不确认就继续用现有模型。
-- 更新下载显示进度，完成后自动校验并解包；在当前没有听写、会议、说话人分析等任务时自动切换到新模型并重启离线推理进程，无需重启 App。失败不影响当前已装模型，可重试更新。
-- 以后发布新模型只需运行模型发布脚本上传带版本的分片和带签名的 `model-manifest.json`，不必再发主程序或运行时。
-- 桌面端主程序不再内置 `sherpa-onnx` / `ONNX Runtime` 推理引擎，并启用 release `opt-level = "z"`，安装包体积显著下降（arm64 主二进制未压缩由 33.94 MiB 降至 9.26 MiB，gzip 后由 14.62 MiB 降至 5.51 MiB）。
-- X-ASR 本地识别、数字格式整理、语义标点增强、本人声纹与会议说话人区分改为共用按需下载的独立子进程运行时 `saymint-sherpa-helper`（含上述能力，平台压缩包约 8–10 MiB，按平台按需下载）。
-- 纯在线与微信离线用户默认不下载运行时，也不会在启动时静默拉取；仅已安装运行时的用户在启动后后台异步检查兼容更新。
-- 已下载的旧模型与声纹文件目录保持不变；升级后检测到旧版模型、声纹或离线开关但缺少运行时时，会自动下载并安装共享运行时，完成后无需重启即可继续识别。
-- 纯在线与微信离线用户仍不会在启动时下载运行时；只有在检测到旧离线资产/设置，或用户主动选择/开启依赖运行时的离线功能时才会触发下载。
-- 优化「离线推理运行时」说明文案，去掉“不进入主安装包”等打包实现术语，改为说明共享能力与自动准备。
-- 设置页把共享运行时收为「本地识别」引擎下方的轻量状态行，正常时只显示「离线共享组件已就绪 · 版本号」；仅缺失、下载、更新、失败或旧版迁移时才展开操作卡，避免与功能开关同级而像是另一个功能。
-- 明确「数字格式整理」仅作用于 X-ASR 输出；Qwen 等在线渠道返回的数字写法由对应服务决定，主程序不会二次改写，避免把在线模型自身的格式波动误判为 ITN 行为。
-- 改善首次说话的流式延迟：预热时先加载流式模型并尽快返回，整句精修模型改为后台并行加载；读取设置后立即启动预热，并优先加载 X-ASR 流式模型，再预热声纹与标点模型，避免它们抢占首次加载。
-- 首次使用 X-ASR、本人声纹、语义标点或会议说话人区分后，离线推理 helper 会常驻到应用退出；后续使用这些能力不再等待重新启动进程或加载模型。选中 X-ASR、开启本人声纹门控或开启离线语义标点时也会提前预热，纯在线与微信离线用户仍不会启动它。
-- 桌面端升级体验改为后台自动检查、下载并验证更新签名，确认本机空闲后自动安装并重启；听写、录音、声纹录入、说话人分析或设置窗口打开时自动等待，也可在设置页手动检查。
-- 共享运行时包的后续更新同样自动完成：后台检查到兼容的新运行时版本后下载、校验签名与自检，等听写、录音或会议空闲时再切换 `active.json`，无需用户手动点击或重启主程序。
-- 「数字格式整理」改用现成的 WeText 中文逆文本规整（`wetext-rs 0.1.2` + 0.1.2 中文 ITN FST），由共享运行时在打开开关后按需加载权重；小数、百分比、温度、日期、时间、金额、电话与常见单位按现成规范整理，未打开开关时既不下载额外模型也不解析权重，主安装包体积不变。
-- 保留必要的误转保护：连续中文数字串（如 `一二三四五`）、`三三两两`、`一五一十`、`万一`、`十分重要`、`一块儿去`、`一度以为`、`三度尝试`、`三角形的一角` 保持原样；只把明确的数值片段交给 ITN，避免现成规则把日常用语改坏。旧运行时尚未包含 ITN 能力时自动回退到原有保守规则，不会报错或阻断识别。
+- 完全本地模式会保留用户已保存的云端渠道与模型配置，方便退出后恢复；开启期间阻断在线识别、AI 润色、会议纪要、历史重新润色、模型列表测试与云端重试，运行时使用本机渠道，不会上传音频。
+- 在线会议识别失败时只报告错误，不再自动回退到其它识别渠道；听写、会议和历史重试不会在未明确选择时隐式启动另一个引擎。
+- 桌面前端补齐声纹录入入口、更新状态显示；识别页和旧历史会明确标识已移除的旧本机渠道。
+- 内置提示音改为本地合成，自定义提示音继续读取本地文件；支持录音时压低并恢复系统音量；会议中的听写复用会议麦克风而不额外占用一路采集。
+- 随应用提供完整的中英文界面与第三方组件、语音模型许可声明。
+- 桌面「设置 → 隐私」增加「查看本机语音声明」，可离线阅读随应用提供的本机语音组件/模型许可证、来源、归属与 X-ASR 重新打包说明；入口、加载/失败和关闭文案中英文齐全。
+- 此入口只读取编译时资源，不联网，不访问用户录音、文字或凭据，不触发模型下载。
+- Android 覆盖安装后会迁移旧版 `settings` 中的渠道、多渠道选择、边说边上屏、海信电视远场收音、悬浮球开关与位置、触发按键和 `pickSend` 设置。
+- 旧版本机/离线渠道退役后不会静默回退云端；单渠道或多渠道中只要包含已退役或未知渠道，启动录音前都会要求明确重新选择在线渠道。
+- 恢复多渠道候选的 `pickSend` 行为：点击候选上屏后按设置自动发送，长按候选只上屏不发送；发送前仍会核对原输入框，找不到发送按钮时依次尝试发送动作与回车。
+- 保留海信电视远场收音、遥控器 `5120` 启停及对应的兼容修复。
+- Android 手机与海信电视共用一套识别流程：豆包、微信、千问、百度、讯飞五个在线渠道直接可用；豆包、百度、讯飞支持可选的 Keystore 加密配置覆写，并可在设置中恢复内置默认。
+- 保留海信电视远场收音、遥控器语音键 `5120` 启停与候选选择、深浅色浮窗、悬浮球、AI 润色（默认关闭、Keystore 加密与脱敏）、手动候选发送、后台保活与开机自恢复。
+- 补齐中英文界面文案；已退役的离线渠道不会被静默替换到云端，连接提前结束且未定稿时交由用户确认，不自动上屏或润色。
+- 修复语音识别等待时「识别中…」三颗圆点同时起跳的问题，改为从左到右依次弹起形成波浪。
+- 同步修复润色中星辰光点的交替闪烁延迟。
+- 完善五个在线识别渠道的连接稳定性：百度补齐双连接与完成确认，豆包完善设备注册缓存与失败轮换，Qwen 完善认证与连接时序，微信输入法完善会话加密，讯飞保持独立签名与帧解析；桌面端与 Android 共用同一套宿主实现。
+- 桌面端多渠道候选框改为独立状态管理，听写、会议、历史重试与更新流程保持一致的渠道和录音状态。
+- 修复 Android 应用内更新：从公开发布页读取版本信息，校验版本递增、包名、下载地址、包体大小与 SHA-256，并修正更新提示中的旧版本号。
+- 托盘恢复波形图标和快捷键提示，可切换识别渠道、开关 AI 润色、开始或结束会议录制、暂停或恢复监听、切换语言、打开设置和退出。macOS 开发版保留 `DEV` 标记。
+- 「多渠道（说完挑选）」在普通听写时显示候选框。选择未就绪的离线模型会打开语音识别页，确认下载前仍使用原渠道。
+- 桌面端恢复原版首次引导（欢迎、权限、麦克风、快捷键试说）、侧栏导航、首页、会议记录、个人词典、AI 润色、快捷键与输入、音频、隐私、通用等页面的布局与样式。
+- 恢复原版渠道 Logo 与波形 / 电平组件：识别页重新显示五个在线渠道与本地模型的真实品牌图标，候选预览、快捷键试说和首页不再使用自创字母图标与简化卡片。
+- 桌面端（macOS / Windows）提供三个可选离线模型：X-ASR（约 266 MB，共享运行时，支持数字格式整理与语义标点增强）、R2T2 0.6B（约 649 MiB，流式出字，使用独立运行时）和 Qwen3-ASR 0.6B（约 828 MiB，松手后整句离线识别）。
+- R2T2 在 macOS 优先使用 Metal，Windows 按 CUDA → Vulkan → CPU 回退；模型与运行时按需下载并自动校验签名。
+- 已退役的微信离线、豆包离线及其他旧本机渠道配置会迁移到 X-ASR，绝不自动改为云端；完全本地模式会保留已保存的云端偏好，但运行时仅使用本机渠道。
+- 随包保留 X-ASR、Qwen3-ASR、R2T2 与 `audio.cpp` 的来源、许可和归属声明。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-arm64.dmg)
-- [macOS（Intel） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64.dmg)
-- [Windows（安装程序） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64-setup.exe)
-- [Windows（MSI） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-x64.msi)
-- [Android（arm64） v1.0.14](https://github.com/tianwening/saymint-releases/releases/download/v1.0.14/SayMint-1.0.14-android.apk)
+- [macOS（Apple Silicon） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-arm64.dmg)
+- [macOS（Intel） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64.dmg)
+- [Windows（安装程序） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64-setup.exe)
+- [Windows（MSI） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-x64.msi)
+- [Android（arm64） v1.0.15](https://github.com/tianwening/saymint-releases/releases/download/v1.0.15/SayMint-1.0.15-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.14](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.14) · 2026-12-29
 - [sherpa-runtime](https://github.com/tianwening/saymint-releases/releases/tag/sherpa-runtime) · 2026-12-29
 - [v1.0.13](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.13) · 2026-12-28
 - [v1.0.12](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.12) · 2026-12-24
