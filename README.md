@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.20** · 2027-01-01
+**v1.0.21** · 2027-01-01
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-arm64.dmg)
-- [macOS（Intel） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64.dmg)
-- [Windows（安装程序） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64-setup.exe)
-- [Windows（MSI） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64.msi)
+- [macOS（Apple Silicon） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-arm64.dmg)
+- [macOS（Intel） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64.dmg)
+- [Windows（安装程序） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64-setup.exe)
+- [Windows（MSI） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64.msi)
 - [Android（arm64） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SHA256SUMS.txt)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -36,23 +36,26 @@ Scoop 会把 SayMint 装进自己的目录并创建 `saymint` 命令，升级用
 
 ### 本次更新
 
-本次更新平台 macOS、Windows、Android
+本次更新平台 macOS、Windows
 
-- 修复在 Sonivela 等 Flutter macOS 应用中听写文字不上屏的问题。
-- 修复跨应用听写悬浮窗落到窗口左下角、没有跟随实际输入框的问题。
-- 悬浮窗显示时不再抢占当前应用焦点。
+- 修复 macOS 上切换识别模型后，用快捷键开始听写时 SayMint 可能意外退出的问题。
+- 打开识别设置或下载离线模型时，只预热当前需要的模型，减少后台内存占用。
+- 切换识别渠道后，旧模型会在录音、会议等任务结束后释放内存。连续切换多个模型也会完成回收。
+- 千问离线模型连续听写时保持就绪，空闲约 1 分钟后释放内存。下次听写需要重新加载，可能多等几秒。
+- 其他离线识别组件空闲约 10 分钟后自动退出，再次使用时按需启动。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-arm64.dmg)
-- [macOS（Intel） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64.dmg)
-- [Windows（安装程序） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64-setup.exe)
-- [Windows（MSI） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-x64.msi)
+- [macOS（Apple Silicon） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-arm64.dmg)
+- [macOS（Intel） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64.dmg)
+- [Windows（安装程序） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64-setup.exe)
+- [Windows（MSI） v1.0.21](https://github.com/tianwening/saymint-releases/releases/download/v1.0.21/SayMint-1.0.21-x64.msi)
 - [Android（arm64） v1.0.20](https://github.com/tianwening/saymint-releases/releases/download/v1.0.20/SayMint-1.0.20-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.20](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.20) · 2027-01-01
 - [v1.0.19](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.19) · 2027-01-01
 - [v1.0.18](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.18) · 2027-01-01
 - [v1.0.17](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.17) · 2027-01-01
