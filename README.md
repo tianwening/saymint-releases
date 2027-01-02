@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.25** · 2027-01-02
+**v1.0.26** · 2027-01-02
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-arm64.dmg)
-- [macOS（Intel） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64.dmg)
-- [Windows（安装程序） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64-setup.exe)
-- [Windows（MSI） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64.msi)
-- [Android（arm64） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SHA256SUMS.txt)
+- [macOS（Apple Silicon） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-arm64.dmg)
+- [macOS（Intel） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64.dmg)
+- [Windows（安装程序） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64-setup.exe)
+- [Windows（MSI） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64.msi)
+- [Android（arm64） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-android.apk)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -38,22 +38,24 @@ Scoop 会把 SayMint 装进自己的目录并创建 `saymint` 命令，升级用
 
 本次更新平台 macOS、Windows、Android
 
-- Android 端现已打通完整的应用内更新流程：每 12 小时后台自动检查新版本（有更新时发出系统通知，同一版本不重复打扰），设置页直接显示「下载并安装」与下载进度条，流式校验 APK 大小、SHA-256、包名与版本号后拉起安装，并支持在授予「允许安装未知应用」权限返回后自动继续更新。
-- 更新界面、通知与安装结果提示全部补齐中英文文案，并将常见安装失败（取消、签名冲突、空间不足、系统拦截等）转换为清晰提示。
-- 修复在 Codex 中听写时多次提示「输入位置已变化，完整文字已复制」、文字没有自动写进输入框的问题。
-- 修复讯飞、千问、豆包在线渠道在服务端提前返回终态后，已有识别结果被弹出「仅有部分文字，请手动选择」的问题。
+- 公开下载页减少两份用于构建校验的中间清单。
+- 修复边说边出字时文字变长后，悬浮窗顶栏（渠道图标、波形点、状态文字和计时）被窗口上沿裁掉、与下方应用文字重叠的问题；文字最多显示 4 行最新内容，顶栏始终完整可见。
+- 修复 macOS 下使用中文输入法开启「边说边上屏」听写时，识别渠道回改前文仍频繁弹出「输入位置已变化，完整文字已复制」、甚至清空输入框草稿的问题（讯飞、豆包、千问、百度、微信及离线渠道共用）。
+- 提高流式替换稳定性：macOS 优先选中待替换的旧草稿范围并单次粘贴覆盖，不再连发异步退格键与 `Cmd+V` 抢跑；选区不可写时先等退格确认完成再粘贴。
+- 粘贴确认超时后短时复核文字是否已落位，避免慢一帧即判为焦点中断。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-arm64.dmg)
-- [macOS（Intel） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64.dmg)
-- [Windows（安装程序） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64-setup.exe)
-- [Windows（MSI） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-x64.msi)
-- [Android（arm64） v1.0.25](https://github.com/tianwening/saymint-releases/releases/download/v1.0.25/SayMint-1.0.25-android.apk)
+- [macOS（Apple Silicon） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-arm64.dmg)
+- [macOS（Intel） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64.dmg)
+- [Windows（安装程序） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64-setup.exe)
+- [Windows（MSI） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-x64.msi)
+- [Android（arm64） v1.0.26](https://github.com/tianwening/saymint-releases/releases/download/v1.0.26/SayMint-1.0.26-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.25](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.25) · 2027-01-02
 - [v1.0.24](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.24) · 2027-01-02
 - [v1.0.23](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.23) · 2027-01-02
 - [v1.0.22](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.22) · 2027-01-01
