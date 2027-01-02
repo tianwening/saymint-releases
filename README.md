@@ -4,16 +4,16 @@ SayMint 官方安装包与版本更新记录。源码保持私有，本仓库仅
 
 ## 最新版本
 
-**v1.0.23** · 2027-01-02
+**v1.0.24** · 2027-01-02
 
 ### 下载
 
-- [macOS（Apple Silicon） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-arm64.dmg)
-- [macOS（Intel） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64.dmg)
-- [Windows（安装程序） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64-setup.exe)
-- [Windows（MSI） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64.msi)
-- [Android（arm64） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-android.apk)
-- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SHA256SUMS.txt)
+- [macOS（Apple Silicon） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-arm64.dmg)
+- [macOS（Intel） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64.dmg)
+- [Windows（安装程序） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64-setup.exe)
+- [Windows（MSI） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64.msi)
+- [Android（arm64） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-android.apk)
+- [SHA-256 校验值](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SHA256SUMS.txt)
 
 ### Homebrew 安装（macOS）
 
@@ -38,21 +38,20 @@ Scoop 会把 SayMint 装进自己的目录并创建 `saymint` 命令，升级用
 
 本次更新平台 macOS、Windows、Android
 
-- 修复选择「跟随系统」后，系统已切换浅色或深色但多渠道候选窗仍沿用旧配色的问题。两次听写之间切换系统外观也会生效。
-- 内部重构，无用户可见界面或交互变化；离线识别、标点、ITN 与 Qwen3 能力继续 通过现有运行时和设置页工作。
-- 内部重构，无用户可见界面或交互变化；在线识别、AI 润色与既有缓存目录保持兼容。
+- 修复使用微信输入法在线渠道听写时，完整识别结果仍经常弹出「仅有部分文字，请手动选择」、需要手动点选才上屏的问题；完整定稿现在会直接自动上屏。
 
 ### 各平台下载
-- [macOS（Apple Silicon） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-arm64.dmg)
-- [macOS（Intel） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64.dmg)
-- [Windows（安装程序） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64-setup.exe)
-- [Windows（MSI） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-x64.msi)
-- [Android（arm64） v1.0.23](https://github.com/tianwening/saymint-releases/releases/download/v1.0.23/SayMint-1.0.23-android.apk)
+- [macOS（Apple Silicon） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-arm64.dmg)
+- [macOS（Intel） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64.dmg)
+- [Windows（安装程序） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64-setup.exe)
+- [Windows（MSI） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-x64.msi)
+- [Android（arm64） v1.0.24](https://github.com/tianwening/saymint-releases/releases/download/v1.0.24/SayMint-1.0.24-android.apk)
 
 macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可能提示确认。
 
 ## 历史版本
 
+- [v1.0.23](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.23) · 2027-01-02
 - [v1.0.22](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.22) · 2027-01-01
 - [v1.0.21](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.21) · 2027-01-01
 - [v1.0.20](https://github.com/tianwening/saymint-releases/releases/tag/v1.0.20) · 2027-01-01
@@ -80,4 +79,3 @@ macOS 安装包未公证，Windows 安装包未签名；首次安装时系统可
 - [v1.14.22](https://github.com/tianwening/saymint-releases/releases/tag/v1.14.22) · 2026-12-19
 - [v1.14.21](https://github.com/tianwening/saymint-releases/releases/tag/v1.14.21) · 2026-12-17
 - [v1.14.19](https://github.com/tianwening/saymint-releases/releases/tag/v1.14.19) · 2026-12-17
-- [asr-models](https://github.com/tianwening/saymint-releases/releases/tag/asr-models) · 2026-12-17
